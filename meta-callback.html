@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>SUP19 Publisher sign-in</title></head>
+<body><p id="m">Returning to the SUP19 publisher on this computer…</p>
+<script>
+// Meta only accepts an HTTPS redirect for a Live app; this page hands the one-time code to the local
+// publisher (http://localhost:8765, sup19.publish.meta_auth). No external resources, nothing stored.
+(function () {
+  var q = new URLSearchParams(location.search);
+  if ((q.has("code") || q.has("error")) && q.has("state")) {
+    location.replace("http://localhost:8765/" + location.search);
+  } else {
+    document.getElementById("m").textContent = "Nothing to do here.";
+  }
+})();
+</script></body></html>
